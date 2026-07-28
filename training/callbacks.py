@@ -124,9 +124,9 @@ class CheckpointCallback(Callback):
             "metrics": trainer.metrics,
             "rng_state": {
                 "torch": torch.get_rng_state().tolist(),
-                "cuda": torch.cuda.get_rng_state_all()
-                if torch.cuda.is_available()
-                else [],
+                "cuda": (
+                    torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []
+                ),
             },
         }
 
@@ -135,9 +135,11 @@ class CheckpointCallback(Callback):
             "state_dict": trainer.model.state_dict(),
             "optimizer": trainer.optimizer.state_dict(),
             "scheduler": trainer.scheduler.state_dict() if trainer.scheduler else None,
-            "scaler": trainer.scaler.state_dict()
-            if hasattr(trainer, "scaler") and trainer.scaler
-            else None,
+            "scaler": (
+                trainer.scaler.state_dict()
+                if hasattr(trainer, "scaler") and trainer.scaler
+                else None
+            ),
             "metadata": {
                 "config": trainer.config.to_dict(),
                 "extra": extra_metadata,

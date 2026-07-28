@@ -116,11 +116,15 @@ class Trainer:
 
         if mp == "fp16" and device_type == "cuda":
             self.scaler = torch.amp.GradScaler("cuda")
-            self.autocast_context = torch.amp.autocast(device_type="cuda", dtype=torch.float16)
+            self.autocast_context = torch.amp.autocast(
+                device_type="cuda", dtype=torch.float16
+            )
             self.logger.info("Mixed precision enabled: FP16 with GradScaler")
         elif mp == "bf16":
             # BF16 on CPU/GPU requires PyTorch 1.10+
-            self.autocast_context = torch.amp.autocast(device_type=device_type, dtype=torch.bfloat16)
+            self.autocast_context = torch.amp.autocast(
+                device_type=device_type, dtype=torch.bfloat16
+            )
             self.logger.info("Mixed precision enabled: BF16 autocast")
         else:
             self.autocast_context = contextlib.nullcontext()
@@ -209,7 +213,9 @@ class Trainer:
                         self.scheduler.step()
 
                 # Metrics tracking
-                step_loss = loss.item() * self.config.training.gradient_accumulation_steps
+                step_loss = (
+                    loss.item() * self.config.training.gradient_accumulation_steps
+                )
                 epoch_loss += step_loss
                 self.metrics["loss"] = step_loss
 
@@ -308,7 +314,11 @@ class Trainer:
             "val_accuracy": accuracy,
         }
 
-        self.logger.info("Validation Results | Loss: %.4f | Accuracy: %.2f%%", avg_loss, accuracy * 100)
+        self.logger.info(
+            "Validation Results | Loss: %.4f | Accuracy: %.2f%%",
+            avg_loss,
+            accuracy * 100,
+        )
 
         # Trigger on_validation_end
         for callback in self.callbacks:
@@ -374,7 +384,9 @@ class Trainer:
             torch.set_rng_state(torch.ByteTensor(rng_state["torch"]))
         if "cuda" in rng_state and torch.cuda.is_available() and rng_state["cuda"]:
             # cuda RNG states is a list of ByteTensors
-            torch.cuda.set_rng_state_all([torch.ByteTensor(s) for s in rng_state["cuda"]])
+            torch.cuda.set_rng_state_all(
+                [torch.ByteTensor(s) for s in rng_state["cuda"]]
+            )
 
         self.logger.info(
             "Resumed successfully at Epoch %d, Global Step %d",

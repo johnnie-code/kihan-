@@ -89,9 +89,7 @@ class CollateCausalLM:
     to an ignore index for the cross entropy loss.
     """
 
-    def __init__(
-        self, pad_token_id: int = 0, ignore_index: int = -100
-    ) -> None:
+    def __init__(self, pad_token_id: int = 0, ignore_index: int = -100) -> None:
         """Initializes the collator.
 
         Args:

@@ -26,7 +26,9 @@ from training.experiment import ExperimentTracker
 from training.trainer import Trainer
 
 
-def setup_cli_dataset(config: ForgeConfig, tokenizer: CharacterTokenizer) -> tuple[DataLoader[Any], DataLoader[Any] | None]:
+def setup_cli_dataset(
+    config: ForgeConfig, tokenizer: CharacterTokenizer
+) -> tuple[DataLoader[Any], DataLoader[Any] | None]:
     """Helper to set up the dataloaders from configuration paths."""
     logger = get_logger()
     paths = config.dataset.paths
@@ -34,7 +36,9 @@ def setup_cli_dataset(config: ForgeConfig, tokenizer: CharacterTokenizer) -> tup
     if not paths:
         paths = ["."]
         config.dataset.paths = paths
-        logger.info("No dataset paths provided; defaulting to scanning current directory '.'")
+        logger.info(
+            "No dataset paths provided; defaulting to scanning current directory '.'"
+        )
 
     engine = DatasetEngine(
         extensions=config.dataset.extensions,
@@ -51,7 +55,9 @@ def setup_cli_dataset(config: ForgeConfig, tokenizer: CharacterTokenizer) -> tup
                     all_contents.append(file_info["content"])
 
     if not all_contents:
-        logger.warning("No source files found during scan. Using synthetic placeholder dataset for training.")
+        logger.warning(
+            "No source files found during scan. Using synthetic placeholder dataset for training."
+        )
         all_contents = [
             "def hello_world():\n    print('Hello World from Kihan OS!')\n",
             "class KihanModel:\n    def __init__(self):\n        pass\n",
@@ -72,12 +78,16 @@ def setup_cli_dataset(config: ForgeConfig, tokenizer: CharacterTokenizer) -> tup
         chunk_mode=config.dataset.chunk_mode,
     )
 
-    val_dataset = CortexDataset(
-        val_contents,
-        tokenizer,
-        max_seq_len=config.dataset.max_seq_len,
-        chunk_mode=config.dataset.chunk_mode,
-    ) if val_contents else None
+    val_dataset = (
+        CortexDataset(
+            val_contents,
+            tokenizer,
+            max_seq_len=config.dataset.max_seq_len,
+            chunk_mode=config.dataset.chunk_mode,
+        )
+        if val_contents
+        else None
+    )
 
     collator = CollateCausalLM(pad_token_id=0, ignore_index=-100)
 
@@ -88,12 +98,16 @@ def setup_cli_dataset(config: ForgeConfig, tokenizer: CharacterTokenizer) -> tup
         collate_fn=collator,
     )
 
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=config.training.batch_size,
-        shuffle=False,
-        collate_fn=collator,
-    ) if val_dataset else None
+    val_loader = (
+        DataLoader(
+            val_dataset,
+            batch_size=config.training.batch_size,
+            shuffle=False,
+            collate_fn=collator,
+        )
+        if val_dataset
+        else None
+    )
 
     return train_loader, val_loader
 
@@ -107,14 +121,18 @@ def handle_train(args: argparse.Namespace) -> None:
         config = ForgeConfig.load_from_yaml(args.config)
     else:
         config = ForgeConfig()
-        config.model = CortexConfig(num_layers=1, hidden_size=64, num_heads=2, vocab_size=128)
+        config.model = CortexConfig(
+            num_layers=1, hidden_size=64, num_heads=2, vocab_size=128
+        )
 
     tracker = ExperimentTracker(run_name=config.run_name)
     tracker.setup_run_logger()
     tracker.save_config(config)
 
     tokenizer = CharacterTokenizer()
-    tokenizer.build("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\n\t :()[]{}='\"_.,;!+-*/%")
+    tokenizer.build(
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\n\t :()[]{}='\"_.,;!+-*/%"
+    )
 
     train_loader, val_loader = setup_cli_dataset(config, tokenizer)
 
@@ -168,7 +186,9 @@ def handle_validate(args: argparse.Namespace) -> None:
     model.load_state_dict(checkpoint["state_dict"])
 
     tokenizer = CharacterTokenizer()
-    tokenizer.build("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\n\t :()[]{}='\"_.,;!+-*/%")
+    tokenizer.build(
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\n\t :()[]{}='\"_.,;!+-*/%"
+    )
 
     _, val_loader = setup_cli_dataset(config, tokenizer)
 
@@ -210,7 +230,9 @@ def handle_resume(args: argparse.Namespace) -> None:
     tracker.setup_run_logger()
 
     tokenizer = CharacterTokenizer()
-    tokenizer.build("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\n\t :()[]{}='\"_.,;!+-*/%")
+    tokenizer.build(
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\n\t :()[]{}='\"_.,;!+-*/%"
+    )
     train_loader, val_loader = setup_cli_dataset(config, tokenizer)
 
     model = CortexModel(config.model)
@@ -242,7 +264,9 @@ def handle_benchmark(_args: argparse.Namespace) -> None:
     logger.info("Initializing benchmark subcommand...")
 
     config = ForgeConfig()
-    config.model = CortexConfig(num_layers=1, hidden_size=64, num_heads=2, vocab_size=128)
+    config.model = CortexConfig(
+        num_layers=1, hidden_size=64, num_heads=2, vocab_size=128
+    )
     config.training.epochs = 1
     config.training.batch_size = 4
 
@@ -273,7 +297,9 @@ def handle_profile(_args: argparse.Namespace) -> None:
     logger.info("Initializing profile subcommand...")
 
     config = ForgeConfig()
-    config.model = CortexConfig(num_layers=2, hidden_size=128, num_heads=4, vocab_size=256)
+    config.model = CortexConfig(
+        num_layers=2, hidden_size=128, num_heads=4, vocab_size=256
+    )
     model = CortexModel(config.model)
 
     logger.info("Profiling Model parameters and memory footprints:")
@@ -295,6 +321,7 @@ def handle_profile(_args: argparse.Namespace) -> None:
         logger.info("Forward+Backward GPU step execution time: %.2f ms", elapsed)
     else:
         import time
+
         start_time = time.perf_counter()
         logits, _ = model(x)
         loss = logits.sum()
@@ -340,20 +367,34 @@ def main() -> None:
     train_parser = subparsers.add_parser("train", help="Train a Kihan neural model")
     train_parser.add_argument("--config", type=str, help="Path to config.yaml file")
 
-    validate_parser = subparsers.add_parser("validate", help="Validate a model checkpoint")
+    validate_parser = subparsers.add_parser(
+        "validate", help="Validate a model checkpoint"
+    )
     validate_parser.add_argument("--config", type=str, help="Path to config.yaml file")
-    validate_parser.add_argument("--checkpoint", type=str, help="Path to checkpoint file")
+    validate_parser.add_argument(
+        "--checkpoint", type=str, help="Path to checkpoint file"
+    )
 
-    resume_parser = subparsers.add_parser("resume", help="Resume training from checkpoint")
+    resume_parser = subparsers.add_parser(
+        "resume", help="Resume training from checkpoint"
+    )
     resume_parser.add_argument("--config", type=str, help="Path to config.yaml file")
-    resume_parser.add_argument("--checkpoint", type=str, required=True, help="Path to checkpoint file")
+    resume_parser.add_argument(
+        "--checkpoint", type=str, required=True, help="Path to checkpoint file"
+    )
 
-    subparsers.add_parser("benchmark", help="Benchmark model throughput and training speed")
+    subparsers.add_parser(
+        "benchmark", help="Benchmark model throughput and training speed"
+    )
 
     subparsers.add_parser("profile", help="Profile parameters, hardware, and latency")
 
-    checkpoint_parser = subparsers.add_parser("checkpoint", help="Inspect model checkpoint file")
-    checkpoint_parser.add_argument("--checkpoint", type=str, required=True, help="Path to checkpoint file")
+    checkpoint_parser = subparsers.add_parser(
+        "checkpoint", help="Inspect model checkpoint file"
+    )
+    checkpoint_parser.add_argument(
+        "--checkpoint", type=str, required=True, help="Path to checkpoint file"
+    )
 
     args = parser.parse_args()
 
