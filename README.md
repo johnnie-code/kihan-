@@ -126,7 +126,7 @@ Kihan uses a modular multi-agent architecture powered by a custom lightweight tr
 - [ ] **Phase 2: Data & Tokenizer** — Source code corpus preprocessing, Byte-Pair Encoding (BPE) tokenizer training.
 - [ ] **Phase 3: Model Architecture** — Transformer decoders with Rotary Position Embeddings (RoPE), Grouped-Query Attention (GQA), and SwiGLU activations.
 - [ ] **Phase 4: Tool-Aware SFT** — Supervised Fine-Tuning datasets for tool calling, function calling, and terminal interaction.
-- [ ] **Phase 5: Agentic Reasoning & Evaluation** — Context window retrieval (RAG) and compiler/linter feedback loops.
+- [x] **Phase 5: Sentinel (The Evaluation Platform)** — Robust evaluation engine measuring model code execution, reasoning quality, regression detection, and history tracking.
 - [ ] **Phase 6: Mobile Optimizations** — Custom quantization pipelines and Android runner implementations.
 
 ---
