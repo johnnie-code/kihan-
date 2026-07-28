@@ -57,7 +57,8 @@ packages = [
     "configs",
     "utils",
     "logger",
-    "atlas"
+    "atlas",
+    "cortex"
 ]
 
 [tool.black]
