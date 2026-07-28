@@ -1,0 +1,30 @@
+{
+    "dataset_scan": {
+        "duration_seconds": 0.0119,
+        "total_files": 10,
+        "total_bytes": 787500,
+        "throughput_mb_per_sec": 63.22
+    },
+    "vocab_build": {
+        "duration_seconds": 0.0165,
+        "corpus_size_mb": 0.751,
+        "vocab_size": 56,
+        "throughput_mb_per_sec": 45.42
+    },
+    "encoding": {
+        "duration_seconds": 0.1296,
+        "total_tokens": 755000,
+        "throughput_tokens_per_sec": 5823545.16
+    },
+    "decoding": {
+        "duration_seconds": 0.1315,
+        "throughput_tokens_per_sec": 5742491.75
+    },
+    "preprocessing": {
+        "duration_seconds": 0.0323,
+        "throughput_mb_per_sec": 23.24
+    },
+    "system": {
+        "peak_memory_mb": 62.55
+    }
+}
