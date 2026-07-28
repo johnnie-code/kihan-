@@ -4,7 +4,6 @@ Implements the Import Graph, Call Graph, Dependency Graph, and unified
 Project Knowledge Graph with dependency-checking algorithms.
 """
 
-from collections import deque
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -53,7 +52,9 @@ class CallGraph:
         # symbol_id -> set of called symbol_ids/names
         self.edges: dict[str, set[str]] = {}
 
-    def add_function(self, symbol_id: str, name: str, node_type: str = "function") -> None:
+    def add_function(
+        self, symbol_id: str, name: str, node_type: str = "function"
+    ) -> None:
         """Adds a function or method node to the call graph."""
         if symbol_id not in self.nodes:
             self.nodes[symbol_id] = GraphNode(id=symbol_id, name=name, type=node_type)
@@ -95,7 +96,7 @@ class DependencyGraph:
                 if visited.get(neighbor, 0) == 1:
                     # Cycle detected! Extract the cycle path
                     cycle_start = path.index(neighbor)
-                    cycle_path = path[cycle_start:] + [neighbor]
+                    cycle_path = [*path[cycle_start:], neighbor]
                     if cycle_path not in cycles:
                         cycles.append(cycle_path)
                 elif visited.get(neighbor, 0) == 0:
@@ -109,7 +110,11 @@ class DependencyGraph:
 
         return cycles
 
-    def find_unused_imports(self, filepath_to_symbols: dict[str, list[str]], filepath_to_code: dict[str, str]) -> dict[str, list[str]]:
+    def find_unused_imports(
+        self,
+        filepath_to_symbols: dict[str, list[str]],
+        filepath_to_code: dict[str, str],
+    ) -> dict[str, list[str]]:
         """Detects declared imports that are never referenced in the source file.
 
         Args:
@@ -131,6 +136,7 @@ class DependencyGraph:
                 # Simple reference check: if the name is not found as a separate token,
                 # it is unused. (Avoid matching substrings using boundaries)
                 import re
+
                 pattern = rf"\b{re.escape(name)}\b"
                 # Exclude the import line itself when checking
                 lines = code.splitlines()

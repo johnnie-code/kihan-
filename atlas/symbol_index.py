@@ -4,8 +4,9 @@ Maintains a searchable registry of structural symbols (classes, methods, functio
 discovered across a codebase, with full reference and parent-child tracking.
 """
 
-from dataclasses import dataclass, field
 import uuid
+from dataclasses import dataclass, field
+from typing import Any
 
 
 @dataclass
@@ -23,11 +24,10 @@ class Symbol:
     parent_id: str | None = None
     child_ids: list[str] = field(default_factory=list)
     docstring: str | None = None
-    references: list[dict[str, Any]] = field(default_factory=list)  # list of {"file": str, "line": int}
+    references: list[dict[str, Any]] = field(
+        default_factory=list
+    )  # list of {"file": str, "line": int}
     extra: dict[str, Any] = field(default_factory=dict)
-
-
-from typing import Any, Optional
 
 
 class SymbolIndex:
@@ -102,7 +102,9 @@ class SymbolIndex:
         for sym in self._symbols.values():
             if symbol_type and sym.type != symbol_type:
                 continue
-            if query_lower in sym.name.lower() or (sym.docstring and query_lower in sym.docstring.lower()):
+            if query_lower in sym.name.lower() or (
+                sym.docstring and query_lower in sym.docstring.lower()
+            ):
                 results.append(sym)
 
         return results

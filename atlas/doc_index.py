@@ -4,7 +4,7 @@ Indexes files such as READMEs, docstrings, and markdown guides, linking them
 to relevant code symbols for AI context loading and retrieval.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -74,7 +74,9 @@ class DocumentationIndex:
         results = []
 
         for chunk in self.chunks:
-            if query_lower in chunk.content.lower() or (chunk.title and query_lower in chunk.title.lower()):
+            if query_lower in chunk.content.lower() or (
+                chunk.title and query_lower in chunk.title.lower()
+            ):
                 results.append(chunk)
 
         return results

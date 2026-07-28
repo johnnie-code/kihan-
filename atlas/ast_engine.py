@@ -4,10 +4,10 @@ Provides language-agnostic base parser and a concrete Python parser using
 the standard `ast` and `tokenize` libraries to extract detailed structural metadata.
 """
 
-from abc import ABC, abstractmethod
 import ast
-from pathlib import Path
 import tokenize
+from abc import ABC, abstractmethod
+from pathlib import Path
 from typing import Any, NamedTuple
 
 
@@ -15,7 +15,9 @@ class ASTParser(ABC):
     """Abstract Base Class for language-specific AST Parsers."""
 
     @abstractmethod
-    def parse_file(self, filepath: str | Path, include_comments: bool = True) -> dict[str, Any]:
+    def parse_file(
+        self, filepath: str | Path, include_comments: bool = True
+    ) -> dict[str, Any]:
         """Parses a source file and extracts structured metadata.
 
         Args:
@@ -29,6 +31,7 @@ class ASTParser(ABC):
 
 class ParsedImport(NamedTuple):
     """Represents an imported module or symbol."""
+
     module: str
     names: list[str]
     line_no: int
@@ -36,6 +39,7 @@ class ParsedImport(NamedTuple):
 
 class ParsedSymbolInfo(NamedTuple):
     """Represents temporary symbol info extracted from AST."""
+
     name: str
     type: str
     line_no: int
@@ -49,7 +53,9 @@ class ParsedSymbolInfo(NamedTuple):
 class PythonParser(ASTParser):
     """Converts a Python source file into rich structural metadata using standard AST."""
 
-    def parse_file(self, filepath: str | Path, include_comments: bool = True) -> dict[str, Any]:
+    def parse_file(
+        self, filepath: str | Path, include_comments: bool = True
+    ) -> dict[str, Any]:
         """Parses a Python file and returns structural components.
 
         Extracts classes, functions, global variables, constants, decorators,
@@ -83,7 +89,9 @@ class PythonParser(ASTParser):
             comments = self._extract_comments(path)
 
         # Helper to get decorators as list of strings
-        def get_decorators(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef) -> list[str]:
+        def get_decorators(
+            node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef,
+        ) -> list[str]:
             decorators = []
             for dec in node.decorator_list:
                 if isinstance(dec, ast.Name):
@@ -99,21 +107,25 @@ class PythonParser(ASTParser):
             # 1. Imports
             if isinstance(node, ast.Import):
                 module_names = [alias.name for alias in node.names]
-                imports.append({
-                    "type": "import",
-                    "module": "",
-                    "names": module_names,
-                    "line_no": node.lineno,
-                })
+                imports.append(
+                    {
+                        "type": "import",
+                        "module": "",
+                        "names": module_names,
+                        "line_no": node.lineno,
+                    }
+                )
             elif isinstance(node, ast.ImportFrom):
                 module_name = node.module or ""
                 imported_names = [alias.name for alias in node.names]
-                imports.append({
-                    "type": "import_from",
-                    "module": module_name,
-                    "names": imported_names,
-                    "line_no": node.lineno,
-                })
+                imports.append(
+                    {
+                        "type": "import_from",
+                        "module": module_name,
+                        "names": imported_names,
+                        "line_no": node.lineno,
+                    }
+                )
 
             # 2. Global variables and constants
             elif isinstance(node, ast.Assign):
@@ -121,13 +133,19 @@ class PythonParser(ASTParser):
                     if isinstance(target, ast.Name):
                         name = target.id
                         is_constant = name.isupper()
-                        globals_and_constants.append({
-                            "name": name,
-                            "type": "constant" if is_constant else "variable",
-                            "line_no": node.lineno,
-                            "col_offset": node.col_offset,
-                            "value_repr": ast.unparse(node.value) if hasattr(ast, "unparse") else "",
-                        })
+                        globals_and_constants.append(
+                            {
+                                "name": name,
+                                "type": "constant" if is_constant else "variable",
+                                "line_no": node.lineno,
+                                "col_offset": node.col_offset,
+                                "value_repr": (
+                                    ast.unparse(node.value)
+                                    if hasattr(ast, "unparse")
+                                    else ""
+                                ),
+                            }
+                        )
 
         # Recurse for nested functions/classes
         class ASTVisitor(ast.NodeVisitor):
@@ -140,7 +158,9 @@ class PythonParser(ASTParser):
                 for base in node.bases:
                     if isinstance(base, ast.Name):
                         bases.append(base.id)
-                    elif isinstance(base, ast.Attribute) and isinstance(base.value, ast.Name):
+                    elif isinstance(base, ast.Attribute) and isinstance(
+                        base.value, ast.Name
+                    ):
                         bases.append(f"{base.value.id}.{base.attr}")
 
                 class_info = {
@@ -163,16 +183,18 @@ class PythonParser(ASTParser):
                 methods = []
                 for child in node.body:
                     if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        methods.append({
-                            "name": child.name,
-                            "type": "method",
-                            "line_no": child.lineno,
-                            "col_offset": child.col_offset,
-                            "docstring": ast.get_docstring(child),
-                            "decorators": get_decorators(child),
-                            "args": [arg.arg for arg in child.args.args],
-                            "parent": node.name,
-                        })
+                        methods.append(
+                            {
+                                "name": child.name,
+                                "type": "method",
+                                "line_no": child.lineno,
+                                "col_offset": child.col_offset,
+                                "docstring": ast.get_docstring(child),
+                                "decorators": get_decorators(child),
+                                "args": [arg.arg for arg in child.args.args],
+                                "parent": node.name,
+                            }
+                        )
 
                 class_info["methods"] = methods
                 classes.append(class_info)
@@ -183,30 +205,34 @@ class PythonParser(ASTParser):
             def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
                 # Exclude methods from functions list
                 if self.current_class is None:
-                    functions.append({
-                        "name": node.name,
-                        "type": "function",
-                        "line_no": node.lineno,
-                        "col_offset": node.col_offset,
-                        "docstring": ast.get_docstring(node),
-                        "decorators": get_decorators(node),
-                        "args": [arg.arg for arg in node.args.args],
-                        "parent": None,
-                    })
+                    functions.append(
+                        {
+                            "name": node.name,
+                            "type": "function",
+                            "line_no": node.lineno,
+                            "col_offset": node.col_offset,
+                            "docstring": ast.get_docstring(node),
+                            "decorators": get_decorators(node),
+                            "args": [arg.arg for arg in node.args.args],
+                            "parent": None,
+                        }
+                    )
                 self.generic_visit(node)
 
             def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
                 if self.current_class is None:
-                    functions.append({
-                        "name": node.name,
-                        "type": "function",
-                        "line_no": node.lineno,
-                        "col_offset": node.col_offset,
-                        "docstring": ast.get_docstring(node),
-                        "decorators": get_decorators(node),
-                        "args": [arg.arg for arg in node.args.args],
-                        "parent": None,
-                    })
+                    functions.append(
+                        {
+                            "name": node.name,
+                            "type": "function",
+                            "line_no": node.lineno,
+                            "col_offset": node.col_offset,
+                            "docstring": ast.get_docstring(node),
+                            "decorators": get_decorators(node),
+                            "args": [arg.arg for arg in node.args.args],
+                            "parent": None,
+                        }
+                    )
                 self.generic_visit(node)
 
         visitor = ASTVisitor()
@@ -229,11 +255,13 @@ class PythonParser(ASTParser):
                 for tok in tokens:
                     if tok.type == tokenize.COMMENT:
                         comment_text = tok.string.strip()
-                        comments.append({
-                            "text": comment_text,
-                            "line_no": tok.start[0],
-                            "col_offset": tok.start[1],
-                        })
+                        comments.append(
+                            {
+                                "text": comment_text,
+                                "line_no": tok.start[0],
+                                "col_offset": tok.start[1],
+                            }
+                        )
         except Exception:
             # Silently fallback if tokenization fails
             pass
