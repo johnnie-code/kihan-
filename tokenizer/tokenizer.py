@@ -148,7 +148,7 @@ class CharacterTokenizer:
                     f"Vocabulary JSON values must be integers. "
                     f"Found {type(v)} for key '{k}'"
                 )
-                raise ValueError(msg)  # noqa: TRY004
+                raise ValueError(msg)
             mapping[k] = v
 
         try:

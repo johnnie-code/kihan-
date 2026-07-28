@@ -32,6 +32,6 @@ def load_json_file(filepath: str | Path) -> dict[str, Any]:
 
     if not isinstance(data, dict):
         msg = "JSON file must be a JSON object mapping."
-        raise ValueError(msg)  # noqa: TRY004
+        raise ValueError(msg)
 
     return data

@@ -161,6 +161,8 @@ checkpoints/*
 # Ignore dataset downloads / large files
 datasets/*
 !datasets/.gitkeep
+!datasets/**/*.py
+!datasets/**/__init__.py
 
 # Ignore binary weights
 *.pt
