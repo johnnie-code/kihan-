@@ -89,6 +89,9 @@ ignore = [
     "PLR0913", # Too many arguments in function definition
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["PLR2004", "S101", "RUF043"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["kihan", "tokenizer", "attention", "transformer", "tools", "agents", "memory"]
 
