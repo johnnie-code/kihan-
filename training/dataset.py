@@ -6,13 +6,14 @@ from torch.utils.data import Dataset
 from tokenizer.tokenizer import CharacterTokenizer
 
 
-class CortexDataset(Dataset):
+class CortexDataset(Dataset[list[int]]):
     """PyTorch Dataset that tokenizes and segments raw texts for training/validation."""
 
     def __init__(
         self,
         texts: list[str],
         tokenizer: CharacterTokenizer,
+        *,
         max_seq_len: int = 512,
         chunk_mode: bool = True,
         add_bos: bool = True,

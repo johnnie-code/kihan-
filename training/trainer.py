@@ -32,6 +32,7 @@ class Trainer:
         model: nn.Module,
         config: ForgeConfig,
         train_dataloader: DataLoader[Any],
+        *,
         val_dataloader: DataLoader[Any] | None = None,
         callbacks: list[Callback] | None = None,
         tracker: ExperimentTracker | None = None,
@@ -111,6 +112,8 @@ class Trainer:
         device_type = "cuda" if "cuda" in str(self.device) else "cpu"
 
         self.scaler = None
+        self.autocast_context: contextlib.AbstractContextManager[Any]
+
         if mp == "fp16" and device_type == "cuda":
             self.scaler = torch.amp.GradScaler("cuda")
             self.autocast_context = torch.amp.autocast(device_type="cuda", dtype=torch.float16)
