@@ -628,5 +628,635 @@
             "tags": [],
             "retry_count": 0
         }
+    },
+    {
+        "run_id": "run_1785451161",
+        "run_name": "CLI_Baseline",
+        "date": "2026-07-30T22:39:21.927791+00:00",
+        "checkpoint_path": "mock_model_checkpoint.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0036,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 10.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451161",
+        "run_name": "CLI_Candidate",
+        "date": "2026-07-30T22:39:21.935332+00:00",
+        "checkpoint_path": "mock_model_checkpoint.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0037,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 10.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451161",
+        "run_name": "CLITestRun",
+        "date": "2026-07-30T22:39:21.940912+00:00",
+        "checkpoint_path": "dummy.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0023,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 2.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451411",
+        "run_name": "CLI_Baseline",
+        "date": "2026-07-30T22:43:31.674538+00:00",
+        "checkpoint_path": "mock_model_checkpoint.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0031,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 10.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451411",
+        "run_name": "CLI_Candidate",
+        "date": "2026-07-30T22:43:31.680730+00:00",
+        "checkpoint_path": "mock_model_checkpoint.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0024,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 10.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451411",
+        "run_name": "CLITestRun",
+        "date": "2026-07-30T22:43:31.688155+00:00",
+        "checkpoint_path": "dummy.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0034,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 2.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451890",
+        "run_name": "CLI_Baseline",
+        "date": "2026-07-30T22:51:30.610582+00:00",
+        "checkpoint_path": "mock_model_checkpoint.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0025,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 10.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451890",
+        "run_name": "CLI_Candidate",
+        "date": "2026-07-30T22:51:30.616472+00:00",
+        "checkpoint_path": "mock_model_checkpoint.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0021,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 10.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
+    },
+    {
+        "run_id": "run_1785451890",
+        "run_name": "CLITestRun",
+        "date": "2026-07-30T22:51:30.622531+00:00",
+        "checkpoint_path": "dummy.pt",
+        "metrics": {
+            "pass_rate": 100.0,
+            "success_rate": 100.0,
+            "failure_rate": 0.0,
+            "accuracy": 100.0,
+            "avg_latency": 0.0,
+            "peak_memory_mb": 0.0,
+            "total_token_usage": 491,
+            "avg_token_usage": 37.77,
+            "total_execution_time": 0.0023,
+            "avg_confidence": 0.95,
+            "aggregate_score": 100.0,
+            "category_scores": {
+                "feature": 100.0,
+                "bugfix": 100.0,
+                "unit_test": 100.0,
+                "refactor": 100.0,
+                "explain": 100.0,
+                "review": 100.0,
+                "design": 100.0,
+                "docgen": 100.0,
+                "security": 100.0,
+                "convert": 100.0,
+                "performance": 100.0,
+                "sql": 100.0,
+                "algorithm": 100.0
+            },
+            "total_tasks": 13,
+            "passed_tasks": 13,
+            "failed_tasks": 0
+        },
+        "config": {
+            "timeout": 2.0,
+            "parallelism": 1,
+            "reports": [
+                "console",
+                "json",
+                "markdown"
+            ],
+            "plugins": [],
+            "benchmarks_path": null,
+            "scoring": {
+                "weights": {
+                    "feature": 1.5,
+                    "bugfix": 1.5,
+                    "unit_test": 1.0,
+                    "refactor": 1.0,
+                    "explain": 0.8,
+                    "review": 0.8,
+                    "design": 1.0,
+                    "docgen": 0.5,
+                    "security": 1.2,
+                    "convert": 1.0,
+                    "performance": 1.2,
+                    "sql": 1.0,
+                    "algorithm": 1.5
+                },
+                "default_weight": 1.0
+            },
+            "history_file": "evaluation_history.json",
+            "categories": [],
+            "tags": [],
+            "retry_count": 0
+        }
     }
 ]
