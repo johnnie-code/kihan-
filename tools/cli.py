@@ -385,7 +385,9 @@ def handle_train_cli(args: argparse.Namespace) -> None:
     source_cp = best_cp if best_cp.exists() else latest_cp
     if source_cp.exists():
         shutil.copy(source_cp, target_cp)
-        print(f"Successfully packaged and registered best checkpoint as Kihan Nano Alpha at: {target_cp}")
+        print(
+            f"Successfully packaged and registered best checkpoint as Kihan Nano Alpha at: {target_cp}"
+        )
     else:
         print("Warning: No checkpoint files found to package as Kihan Nano Alpha.")
 
@@ -398,15 +400,31 @@ def main() -> None:
     subparsers = parser.add_subparsers(dest="command", help="Kihan commands list")
 
     # Dataset Subparser
-    dataset_parser = subparsers.add_parser("dataset", help="Manage and curate training datasets")
-    dataset_subparsers = dataset_parser.add_subparsers(dest="dataset_command", help="Dataset subcommands")
-    dataset_subparsers.add_parser("build", help="Build and normalize the Kihan training corpus")
+    dataset_parser = subparsers.add_parser(
+        "dataset", help="Manage and curate training datasets"
+    )
+    dataset_subparsers = dataset_parser.add_subparsers(
+        dest="dataset_command", help="Dataset subcommands"
+    )
+    dataset_subparsers.add_parser(
+        "build", help="Build and normalize the Kihan training corpus"
+    )
 
     # Train Subparser
     train_parser = subparsers.add_parser("train", help="Train a Kihan neural model")
-    train_parser.add_argument("train_command", nargs="?", default="run", choices=["run", "resume"], help="Training action (run or resume)")
-    train_parser.add_argument("--checkpoint", type=str, help="Checkpoint to resume from")
-    train_parser.add_argument("--config", type=str, help="Optional training config YAML file")
+    train_parser.add_argument(
+        "train_command",
+        nargs="?",
+        default="run",
+        choices=["run", "resume"],
+        help="Training action (run or resume)",
+    )
+    train_parser.add_argument(
+        "--checkpoint", type=str, help="Checkpoint to resume from"
+    )
+    train_parser.add_argument(
+        "--config", type=str, help="Optional training config YAML file"
+    )
 
     # 1. Version
     subparsers.add_parser("version", help="Show current version information")
