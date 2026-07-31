@@ -33,8 +33,8 @@ class BPETokenizerAdapter:
         for token, token_id in vocab_dict.items():
             self._vocab.add_token(token)
             # Ensure the internal dictionaries sync with loaded vocab IDs if needed
-            self._vocab._token_to_id[token] = token_id
-            self._vocab._id_to_token[token_id] = token
+            self._vocab._token_to_id[token] = token_id  # noqa: SLF001
+            self._vocab._id_to_token[token_id] = token  # noqa: SLF001
 
         # Load merges
         for idx, (p1, p2) in enumerate(merges_list):
@@ -149,9 +149,8 @@ class BPETokenizerAdapter:
             try:
                 token = self._vocab.get_token(token_id)
             except KeyError as err:
-                raise ValueError(
-                    f"Invalid token ID {token_id} during BPE decoding."
-                ) from err
+                msg = f"Invalid token ID {token_id} during BPE decoding."
+                raise ValueError(msg) from err
 
             if skip_special and token_id in special_token_ids:
                 continue

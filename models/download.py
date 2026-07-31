@@ -66,7 +66,7 @@ class ModelDownloadManager:
         return dest_path
 
     def verify_integrity(
-        self, file_path: str | Path, verification_info: dict[str, str]
+        self, file_path: str | Path, _verification_info: dict[str, str]
     ) -> bool:
         """Verifies checkpoint SHA256 / structure hash."""
         path = Path(file_path)

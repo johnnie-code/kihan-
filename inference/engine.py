@@ -127,7 +127,7 @@ class InferenceEngine:
         tokens_generated = 0
 
         with torch.no_grad():
-            for i in range(max_new_tokens):
+            for _i in range(max_new_tokens):
                 inp = torch.tensor([generated], device=device)
                 logits, _ = self.model(inp)
                 next_token_logits = logits[0, -1, :]

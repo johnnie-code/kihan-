@@ -53,13 +53,13 @@ class AndroidRuntimeOptimizer:
 
     def get_hardware_status(self) -> dict[str, Any]:
         """Provides operational reports regarding optimization flags and CPU thread boundaries."""
+        import contextlib
+
         import torch
 
         num_threads = 1
-        try:
+        with contextlib.suppress(Exception):
             num_threads = torch.get_num_threads()
-        except Exception:
-            pass
 
         return {
             "platform": sys.platform,

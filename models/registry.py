@@ -20,7 +20,7 @@ class ModelRegistry:
             official_source="local",
             model_identifier="dummy-v1",
             version="1.0.0",
-            license="MIT",
+            license_type="MIT",
             architecture="cortex",
             tokenizer_backend="char",
             context_length=512,
@@ -37,7 +37,7 @@ class ModelRegistry:
             official_source="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B",
             model_identifier="Qwen/Qwen2.5-Coder-0.5B",
             version="2.5.0",
-            license="Apache-2.0",
+            license_type="Apache-2.0",
             architecture="qwen",
             tokenizer_backend="bpe",
             context_length=4096,
@@ -56,7 +56,7 @@ class ModelRegistry:
         official_source: str,
         model_identifier: str,
         version: str,
-        license: str,
+        license_type: str,
         architecture: str,
         tokenizer_backend: str,
         context_length: int,
@@ -73,7 +73,7 @@ class ModelRegistry:
             "official_source": official_source,
             "model_identifier": model_identifier,
             "version": version,
-            "license": license,
+            "license": license_type,
             "architecture": architecture,
             "tokenizer_backend": tokenizer_backend,
             "context_length": context_length,
@@ -94,14 +94,16 @@ class ModelRegistry:
         """Gets information for a specific model."""
         model_key = name.lower()
         if model_key not in self._models:
-            raise ValueError(f"Model '{name}' not found in registry.")
+            msg = f"Model '{name}' not found in registry."
+            raise ValueError(msg)
         return self._models[model_key]
 
     def uninstall(self, name: str) -> None:
         """Uninstalls/deletes a model from the registry."""
         model_key = name.lower()
         if model_key not in self._models:
-            raise ValueError(f"Model '{name}' not found in registry.")
+            msg = f"Model '{name}' not found in registry."
+            raise ValueError(msg)
         del self._models[model_key]
 
     def load(
@@ -123,9 +125,8 @@ class ModelRegistry:
         if not download_manager.verify_integrity(
             path, model_info["integrity_verification_info"]
         ):
-            raise ValueError(
-                f"Integrity check failed for model '{name}' at checkpoint: {path}"
-            )
+            msg = f"Integrity check failed for model '{name}' at checkpoint: {path}"
+            raise ValueError(msg)
 
         # Load correct architecture adapter and construct CortexModel
         from inference.loader import ModelLoader

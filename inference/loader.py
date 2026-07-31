@@ -27,7 +27,7 @@ class ModelLoader:
             if not isinstance(data, dict):
                 return False
             # Check for standard state dict presence or direct state dict keys
-            return "state_dict" in data or any("weight" in k for k in data.keys())
+            return "state_dict" in data or any("weight" in k for k in data)
         except Exception:
             return False
 
@@ -40,7 +40,8 @@ class ModelLoader:
         """Instantiates CortexModel, adapts weights from HF/checkpoint, and transfers to target device."""
         path = Path(checkpoint_path)
         if not path.exists():
-            raise FileNotFoundError(f"Checkpoint not found at: {path}")
+            msg = f"Checkpoint not found at: {path}"
+            raise FileNotFoundError(msg)
 
         # Determine if it's a state dict directly or a wrapped train checkpoint
         checkpoint = torch.load(path, map_location="cpu")
@@ -58,10 +59,7 @@ class ModelLoader:
             if "config" in metadata:
                 # If a config dictionary was saved (e.g. by Forge), reuse its properties
                 conf_dict = metadata["config"]
-                if "model" in conf_dict:
-                    overrides = conf_dict["model"]
-                else:
-                    overrides = conf_dict
+                overrides = conf_dict.get("model", conf_dict)
 
         # Utilize ModelAdapter to construct and fill the neural core model
         model = ModelAdapter.load_adapted_model(

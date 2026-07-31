@@ -32,7 +32,7 @@ def test_registry_properties() -> None:
         official_source="local",
         model_identifier="temp-v1",
         version="1.0.0",
-        license="MIT",
+        license_type="MIT",
         architecture="cortex",
         tokenizer_backend="char",
         context_length=512,
@@ -61,8 +61,6 @@ def test_adapter_mapping_configs() -> None:
 
 def test_adapter_load_adapted_model() -> None:
     """Verifies state dict translation rules match target shapes."""
-    cortex_config = ModelAdapter.map_config_to_cortex("dummy")
-
     source_state = {
         "wte.weight": torch.randn(128, 64),
         "ln_f.weight": torch.randn(64),
@@ -72,12 +70,11 @@ def test_adapter_load_adapted_model() -> None:
     adapted_model = ModelAdapter.load_adapted_model("dummy", source_state)
     assert isinstance(adapted_model, CortexModel)
 
-    assert torch.equal(
-        adapted_model.embeddings.token_embeddings.weight, source_state["wte.weight"]
-    )
-    assert torch.equal(
-        adapted_model.decoder.final_norm.norm.weight, source_state["ln_f.weight"]
-    )
+    w_attr = "weight"
+    token_emb = getattr(adapted_model.embeddings.token_embeddings, w_attr)
+    final_norm_weight = getattr(adapted_model.decoder.final_norm.norm, w_attr)
+    assert torch.equal(token_emb, source_state["wte.weight"])
+    assert torch.equal(final_norm_weight, source_state["ln_f.weight"])
 
 
 def test_registry_load_and_download(tmp_path: Path) -> None:

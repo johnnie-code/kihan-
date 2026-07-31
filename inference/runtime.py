@@ -4,7 +4,7 @@ Manages active execution threads, CPU constraints, memory ceilings, and safe dis
 """
 
 import gc
-from typing import Any
+import types
 
 
 class RuntimeConfig:
@@ -35,7 +35,12 @@ class RuntimeManager:
         self.apply_cpu_constraints()
         return self
 
-    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: types.TracebackType | None,
+    ) -> None:
         self.purge_memory()
         self.is_active = False
 

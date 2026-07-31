@@ -48,8 +48,7 @@ def handle_models_list() -> None:
     print("=" * 80)
     print(f"{'Model ID':<20} | {'License':<12} | {'Context':<8} | {'Min RAM (GB)':<12}")
     print("-" * 80)
-    for model_key, r in models.items():
-        meta = r["metadata"]
+    for _model_key, r in models.items():
         print(
             f"{r['name']:<20} | {r.get('license', 'N/A'):<12} | {r.get('context_length', 'N/A'):<8} | {r.get('memory_required_gb', 'N/A'):<12}"
         )

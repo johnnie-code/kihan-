@@ -22,18 +22,17 @@ class ModelAdapter:
         """Translates a foundation model's configuration into a Kihan CortexConfig."""
         overrides = overrides or {}
         if model_name.lower() == "dummy":
-            config = CortexConfig(
+            return CortexConfig(
                 num_layers=overrides.get("num_layers", 1),
                 hidden_size=overrides.get("hidden_size", 64),
                 num_heads=overrides.get("num_heads", 2),
                 vocab_size=overrides.get("vocab_size", 128),
                 max_seq_len=overrides.get("max_seq_len", 512),
             )
-            return config
 
         if "qwen" in model_name.lower() or model_name.lower() == "default":
             # Return Qwen-compatible or default foundation dimensions suited for CPU/mobile
-            config = CortexConfig(
+            return CortexConfig(
                 num_layers=overrides.get("num_layers", 2),
                 hidden_size=overrides.get("hidden_size", 128),
                 num_heads=overrides.get("num_heads", 4),
@@ -45,15 +44,13 @@ class ModelAdapter:
                 norm_type=overrides.get("norm_type", "rmsnorm"),
                 activation=overrides.get("activation", "swiglu"),
             )
-            return config
 
-        raise ValueError(
-            f"No adapter mapping found for model architecture: {model_name}"
-        )
+        msg = f"No adapter mapping found for model architecture: {model_name}"
+        raise ValueError(msg)
 
     @staticmethod
     def convert_state_dict(
-        model_name: str,
+        _model_name: str,
         source_state_dict: dict[str, torch.Tensor],
         cortex_config: CortexConfig,
     ) -> dict[str, torch.Tensor]:
