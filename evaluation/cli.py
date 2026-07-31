@@ -28,7 +28,7 @@ def get_mock_response(task: BenchmarkTask) -> str:
     return task.expected_behavior
 
 
-def run_evaluation_flow(  # noqa: PLR0917
+def run_evaluation_flow(
     config: SentinelConfig,
     checkpoint_path: str = "mock_model_checkpoint.pt",
     run_name: str | None = None,
