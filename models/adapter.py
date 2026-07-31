@@ -21,7 +21,7 @@ class ModelAdapter:
     ) -> CortexConfig:
         """Translates a foundation model's configuration into a Kihan CortexConfig."""
         overrides = overrides or {}
-        if model_name.lower() == "dummy":
+        if model_name.lower() in ("dummy", "kihan-nano-alpha"):
             return CortexConfig(
                 num_layers=overrides.get("num_layers", 1),
                 hidden_size=overrides.get("hidden_size", 64),

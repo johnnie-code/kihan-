@@ -1,0 +1,10 @@
+{
+    "total_steps": 1,
+    "avg_step_time_sec": 0.292,
+    "min_step_time_sec": 0.292,
+    "max_step_time_sec": 0.292,
+    "throughput_tokens_per_sec": 7013.0,
+    "throughput_seqs_per_sec": 3.42,
+    "cpu_mem_mb": 725.46,
+    "max_gpu_mem_mb": 0.0
+}

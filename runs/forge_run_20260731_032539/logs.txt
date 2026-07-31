@@ -1,0 +1,15 @@
+[2026-07-31 03:25:39,518] [INFO] [trainer.py:98] Using device: cpu
+[2026-07-31 03:25:42,561] [INFO] [trainer.py:131] Mixed precision disabled: running in FP32
+[2026-07-31 03:25:42,561] [INFO] [trainer.py:135] Starting training loop...
+[2026-07-31 03:25:42,561] [INFO] [callbacks.py:226] === Epoch 0 ===
+[2026-07-31 03:25:42,864] [INFO] [callbacks.py:64] Step 1 | Loss: 18.4172 | LR: 0.00e+00 | 6967.3 tok/s | Step Time: 0.294s
+[2026-07-31 03:25:42,864] [INFO] [trainer.py:241] Epoch 0 Completed | Avg Loss: 18.4172 | Duration: 0.30s
+[2026-07-31 03:25:42,864] [INFO] [trainer.py:279] Running validation...
+[2026-07-31 03:25:42,869] [INFO] [trainer.py:317] Validation Results | Loss: 19.1890 | Accuracy: 0.00%
+[2026-07-31 03:25:42,869] [INFO] [callbacks.py:118] Saving checkpoint to checkpoints/latest.pt
+[2026-07-31 03:25:42,899] [INFO] [callbacks.py:108] Validation loss improved from inf to 19.1890. Saving best model.
+[2026-07-31 03:25:42,899] [INFO] [callbacks.py:118] Saving checkpoint to checkpoints/best.pt
+[2026-07-31 03:25:42,920] [INFO] [callbacks.py:118] Saving checkpoint to checkpoints/checkpoint_epoch_1.pt
+[2026-07-31 03:25:42,946] [INFO] [callbacks.py:219] Epoch 0 ended | Learning Rate: 0.00e+00
+[2026-07-31 03:25:42,946] [INFO] [callbacks.py:229] === Epoch 0 Completed ===
+[2026-07-31 03:25:42,946] [INFO] [trainer.py:266] Training finished. Summary of performance: {'total_steps': 1, 'avg_step_time_sec': 0.292, 'min_step_time_sec': 0.292, 'max_step_time_sec': 0.292, 'throughput_tokens_per_sec': 7013.0, 'throughput_seqs_per_sec': 3.42, 'cpu_mem_mb': 725.46, 'max_gpu_mem_mb': 0.0}

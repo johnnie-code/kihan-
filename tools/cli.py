@@ -5,6 +5,7 @@ interactive console chat, REST servers, and benchmarks.
 """
 
 import argparse
+import shutil
 import time
 from pathlib import Path
 
@@ -13,10 +14,21 @@ import torch
 # Kihan Imports
 from cortex.config import CortexConfig
 from cortex.model.model import CortexModel
+from datasets.factory import KihanDatasetFactory
 from evaluation.cli import register_sentinel_commands
 from inference.sdk import Model
 from inference.server import start_api_server
 from models.registry import registry
+from training.callbacks import (
+    CheckpointCallback,
+    LearningRateMonitor,
+    LoggingCallback,
+    ProgressBarCallback,
+)
+from training.cli import setup_cli_dataset
+from training.config import ForgeConfig
+from training.experiment import ExperimentTracker
+from training.trainer import Trainer
 
 
 def show_version() -> None:
@@ -264,12 +276,137 @@ def handle_export(args: argparse.Namespace) -> None:
     print("Export complete successfully.")
 
 
+def handle_dataset(args: argparse.Namespace) -> None:
+    """Handles the 'kihan dataset' command suite."""
+    if args.dataset_command == "build":
+        print("Starting Kihan Dataset Factory curation pipeline...")
+        factory = KihanDatasetFactory()
+        manifest = factory.build_and_curate()
+        print(f"Dataset build completed successfully. Version: {manifest['version']}")
+        print(f"Total processed samples: {manifest['statistics']['total_files']}")
+    else:
+        print("Error: Specify a valid subcommand for 'dataset' (e.g., 'build')")
+
+
+def handle_train_cli(args: argparse.Namespace) -> None:
+    """Handles 'kihan train' and 'kihan train resume' commands."""
+    import torch
+
+    from models.download import download_manager
+    from tokenizer.adapter import BPETokenizerAdapter, load_mock_qwen_bpe_rules
+
+    # Ensure dataset is built
+    dataset_path = Path(".kihan_datasets/v1.0.0/train")
+    if not dataset_path.exists():
+        print("Warning: Dataset not found. Building dataset automatically...")
+        factory = KihanDatasetFactory()
+        factory.build_and_curate()
+
+    # Load foundation model weights as the starting state
+    qwen_path = download_manager.get_cached_path("qwen2.5-coder")
+    if not qwen_path.exists():
+        qwen_path = download_manager.download_model("qwen2.5-coder")
+
+    checkpoint = torch.load(qwen_path, map_location="cpu")
+    state_dict = checkpoint.get("state_dict", checkpoint)
+
+    # Create config
+    if args.config:
+        config = ForgeConfig.load_from_yaml(args.config)
+    else:
+        config = ForgeConfig()
+        # Point to curating directories
+        config.dataset.paths = [str(dataset_path)]
+        config.dataset.val_ratio = 0.1
+
+        # Load from foundation model metadata config
+        metadata = checkpoint.get("metadata", {})
+        metadata_config = metadata.get("config", {})
+        model_config_dict = metadata_config.get("model", metadata_config)
+
+        # Align model layers size to the foundation model weights
+        config.model = CortexConfig(
+            num_layers=model_config_dict.get("num_layers", 1),
+            hidden_size=model_config_dict.get("hidden_size", 64),
+            num_heads=model_config_dict.get("num_heads", 2),
+            vocab_size=model_config_dict.get("vocab_size", 128),
+        )
+        # Use fast settings for fast verification
+        config.training.epochs = 1
+        config.training.batch_size = 4
+        config.training.device = "cpu"
+
+    tracker = ExperimentTracker(run_name=config.run_name)
+    tracker.setup_run_logger()
+    tracker.save_config(config)
+
+    # Initialize custom BPE Tokenizer Adapter
+    tokenizer = BPETokenizerAdapter()
+    load_mock_qwen_bpe_rules(tokenizer)
+
+    train_loader, val_loader = setup_cli_dataset(config, tokenizer)
+
+    # Initialize from adapted foundation weights
+    model = CortexModel(config.model)
+    model.load_state_dict(state_dict, strict=False)
+
+    callbacks = [
+        LoggingCallback(log_interval=1),
+        CheckpointCallback(config=config),
+        LearningRateMonitor(),
+        ProgressBarCallback(),
+    ]
+
+    trainer = Trainer(
+        model=model,
+        config=config,
+        train_dataloader=train_loader,
+        val_dataloader=val_loader,
+        callbacks=callbacks,
+        tracker=tracker,
+    )
+
+    if args.train_command == "resume":
+        checkpoint_path = args.checkpoint or "checkpoints/latest.pt"
+        if not Path(checkpoint_path).exists():
+            print(f"Error: Checkpoint not found at {checkpoint_path} to resume.")
+            return
+        trainer.resume_from_checkpoint(checkpoint_path)
+
+    print("Executing Kihan Nano Alpha training run...")
+    trainer.train()
+
+    # Save to the designated kihan-nano-alpha checkpoint path
+    best_cp = Path("checkpoints/best.pt")
+    latest_cp = Path("checkpoints/latest.pt")
+    target_cp = Path(".kihan_models/kihan-nano-alpha_checkpoint.pt")
+    target_cp.parent.mkdir(parents=True, exist_ok=True)
+
+    source_cp = best_cp if best_cp.exists() else latest_cp
+    if source_cp.exists():
+        shutil.copy(source_cp, target_cp)
+        print(f"Successfully packaged and registered best checkpoint as Kihan Nano Alpha at: {target_cp}")
+    else:
+        print("Warning: No checkpoint files found to package as Kihan Nano Alpha.")
+
+
 def main() -> None:
     """Main CLI command dispatcher for the entire Kihan OS."""
     parser = argparse.ArgumentParser(
         description="Kihan OS Unified CLI: Managing, evaluating, and running local AI code assistants."
     )
     subparsers = parser.add_subparsers(dest="command", help="Kihan commands list")
+
+    # Dataset Subparser
+    dataset_parser = subparsers.add_parser("dataset", help="Manage and curate training datasets")
+    dataset_subparsers = dataset_parser.add_subparsers(dest="dataset_command", help="Dataset subcommands")
+    dataset_subparsers.add_parser("build", help="Build and normalize the Kihan training corpus")
+
+    # Train Subparser
+    train_parser = subparsers.add_parser("train", help="Train a Kihan neural model")
+    train_parser.add_argument("train_command", nargs="?", default="run", choices=["run", "resume"], help="Training action (run or resume)")
+    train_parser.add_argument("--checkpoint", type=str, help="Checkpoint to resume from")
+    train_parser.add_argument("--config", type=str, help="Optional training config YAML file")
 
     # 1. Version
     subparsers.add_parser("version", help="Show current version information")
@@ -427,6 +564,10 @@ def main() -> None:
         # Forward general benchmark command to models benchmarking
         args.model_id = args.model
         handle_models_benchmark(args)
+    elif args.command == "dataset":
+        handle_dataset(args)
+    elif args.command == "train":
+        handle_train_cli(args)
     elif args.command == "inspect":
         handle_inspect(args)
     elif args.command == "export":

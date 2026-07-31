@@ -1,0 +1,17 @@
+[2026-07-31 02:42:03,164] [INFO] [trainer.py:98] Using device: cpu
+[2026-07-31 02:42:04,939] [INFO] [trainer.py:131] Mixed precision disabled: running in FP32
+[2026-07-31 02:42:04,940] [INFO] [trainer.py:340] Resuming training from checkpoint: checkpoints/latest.pt
+[2026-07-31 02:42:04,953] [INFO] [trainer.py:391] Resumed successfully at Epoch 0, Global Step 1
+[2026-07-31 02:42:04,953] [INFO] [trainer.py:135] Starting training loop...
+[2026-07-31 02:42:04,953] [INFO] [callbacks.py:226] === Epoch 0 ===
+[2026-07-31 02:42:05,082] [INFO] [callbacks.py:64] Step 2 | Loss: 4.8436 | LR: 0.00e+00 | 16223.9 tok/s | Step Time: 0.126s
+[2026-07-31 02:42:05,083] [INFO] [trainer.py:241] Epoch 0 Completed | Avg Loss: 4.8436 | Duration: 0.13s
+[2026-07-31 02:42:05,083] [INFO] [trainer.py:279] Running validation...
+[2026-07-31 02:42:05,086] [INFO] [trainer.py:317] Validation Results | Loss: 4.8378 | Accuracy: 2.07%
+[2026-07-31 02:42:05,087] [INFO] [callbacks.py:118] Saving checkpoint to checkpoints/latest.pt
+[2026-07-31 02:42:05,099] [INFO] [callbacks.py:108] Validation loss improved from inf to 4.8378. Saving best model.
+[2026-07-31 02:42:05,100] [INFO] [callbacks.py:118] Saving checkpoint to checkpoints/best.pt
+[2026-07-31 02:42:05,111] [INFO] [callbacks.py:118] Saving checkpoint to checkpoints/checkpoint_epoch_1.pt
+[2026-07-31 02:42:05,122] [INFO] [callbacks.py:219] Epoch 0 ended | Learning Rate: 0.00e+00
+[2026-07-31 02:42:05,123] [INFO] [callbacks.py:229] === Epoch 0 Completed ===
+[2026-07-31 02:42:05,123] [INFO] [trainer.py:266] Training finished. Summary of performance: {'total_steps': 1, 'avg_step_time_sec': 0.1258, 'min_step_time_sec': 0.1258, 'max_step_time_sec': 0.1258, 'throughput_tokens_per_sec': 16282.28, 'throughput_seqs_per_sec': 7.95, 'cpu_mem_mb': 727.5, 'max_gpu_mem_mb': 0.0}

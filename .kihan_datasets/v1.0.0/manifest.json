@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-07-31T02:40:52Z",
+  "ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "source_integrity": {
+    "kihan-pretrain-core": "pretrain_core_sha256_placeholder",
+    "kihan-instruct-conversations": "instruct_conv_sha256_placeholder"
+  },
+  "splits": {
+    "train": {
+      "files_count": 16
+    },
+    "val": {
+      "files_count": 2
+    },
+    "test": {
+      "files_count": 2
+    }
+  },
+  "statistics": {
+    "total_files": 20,
+    "total_chars": 4877,
+    "total_lines": 175,
+    "average_file_size_chars": 243.85,
+    "language_distribution": {
+      "markdown": {
+        "file_count": 4,
+        "total_chars": 851,
+        "total_lines": 10,
+        "file_percentage": 20.0
+      },
+      "java": {
+        "file_count": 1,
+        "total_chars": 309,
+        "total_lines": 11,
+        "file_percentage": 5.0
+      },
+      "python": {
+        "file_count": 3,
+        "total_chars": 858,
+        "total_lines": 35,
+        "file_percentage": 15.0
+      },
+      "go": {
+        "file_count": 1,
+        "total_chars": 264,
+        "total_lines": 14,
+        "file_percentage": 5.0
+      },
+      "html": {
+        "file_count": 1,
+        "total_chars": 136,
+        "total_lines": 9,
+        "file_percentage": 5.0
+      },
+      "mql5": {
+        "file_count": 1,
+        "total_chars": 393,
+        "total_lines": 8,
+        "file_percentage": 5.0
+      },
+      "c": {
+        "file_count": 1,
+        "total_chars": 264,
+        "total_lines": 14,
+        "file_percentage": 5.0
+      },
+      "shell": {
+        "file_count": 1,
+        "total_chars": 132,
+        "total_lines": 5,
+        "file_percentage": 5.0
+      },
+      "css": {
+        "file_count": 1,
+        "total_chars": 110,
+        "total_lines": 6,
+        "file_percentage": 5.0
+      },
+      "javascript": {
+        "file_count": 1,
+        "total_chars": 425,
+        "total_lines": 15,
+        "file_percentage": 5.0
+      },
+      "sql": {
+        "file_count": 1,
+        "total_chars": 136,
+        "total_lines": 3,
+        "file_percentage": 5.0
+      },
+      "typescript": {
+        "file_count": 1,
+        "total_chars": 260,
+        "total_lines": 12,
+        "file_percentage": 5.0
+      },
+      "cpp": {
+        "file_count": 1,
+        "total_chars": 200,
+        "total_lines": 10,
+        "file_percentage": 5.0
+      },
+      "csharp": {
+        "file_count": 1,
+        "total_chars": 219,
+        "total_lines": 9,
+        "file_percentage": 5.0
+      },
+      "rust": {
+        "file_count": 1,
+        "total_chars": 320,
+        "total_lines": 14,
+        "file_percentage": 5.0
+      }
+    }
+  }
+}

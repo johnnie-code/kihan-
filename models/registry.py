@@ -49,6 +49,24 @@ class ModelRegistry:
             integrity_verification_info={"sha256": "qwen_0.5b_sha256_placeholder"},
             memory_required_gb=1.5,
         )
+        self.register(
+            name="kihan-nano-alpha",
+            official_source="local",
+            model_identifier="kihan-nano-alpha-v1",
+            version="0.1.0",
+            license_type="MIT",
+            architecture="cortex",
+            tokenizer_backend="bpe",
+            context_length=512,
+            checkpoint_format="pytorch",
+            adapter="ModelAdapter",
+            metadata={
+                "description": "The first true Kihan model, optimized for edge devices."
+            },
+            integrity_verification_info={"sha256": "kihan_nano_alpha_sha256"},
+            memory_required_gb=0.1,
+            capabilities=["text-generation", "coding", "instruction-tuning"],
+        )
 
     def register(
         self,

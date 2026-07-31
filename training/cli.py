@@ -27,7 +27,7 @@ from training.trainer import Trainer
 
 
 def setup_cli_dataset(
-    config: ForgeConfig, tokenizer: CharacterTokenizer
+    config: ForgeConfig, tokenizer: Any
 ) -> tuple[DataLoader[Any], DataLoader[Any] | None]:
     """Helper to set up the dataloaders from configuration paths."""
     logger = get_logger()
