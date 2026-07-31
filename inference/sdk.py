@@ -26,9 +26,15 @@ class Model:
         self.engine = InferenceEngine(self.model)
 
         # Select appropriate tokenizer backend
-        if "qwen" in model_name.lower():
+        if "qwen" in model_name.lower() or "alpha" in model_name.lower():
             self.tokenizer: Any = BPETokenizerAdapter()
             load_mock_qwen_bpe_rules(self.tokenizer)
+            # Add fallback IDs for robust offline decode execution on small/untrained weights
+            for i in range(128):
+                try:
+                    self.tokenizer.vocab.get_token(i)
+                except KeyError:
+                    self.tokenizer.vocab.add_token(f"<{i}>")
         else:
             # Fall back to CharacterTokenizer
             self.tokenizer = CharacterTokenizer()

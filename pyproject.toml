@@ -81,12 +81,22 @@ exclude = '''
   | buck-out
   | build
   | dist
+  | \.kihan_datasets
 )/
 '''
 
 [tool.ruff]
 line-length = 88
 target-version = "py312"
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "venv",
+    ".kihan_datasets",
+]
 
 [tool.ruff.lint]
 # Enable Pyflakes (F), Pycodestyle (E, W), isort (I), and other useful rule groups

@@ -1,0 +1,68 @@
+checkpoint:
+  keep_last_n: 5
+  resume_path: null
+  save_best: true
+  save_dir: checkpoints
+  save_interval_epochs: 1
+  save_interval_steps: null
+dataset:
+  chunk_mode: true
+  extensions:
+  - .py
+  - .js
+  - .ts
+  - .html
+  - .css
+  - .json
+  - .md
+  - .yaml
+  - .yml
+  ignore_patterns: []
+  max_seq_len: 512
+  paths:
+  - .kihan_datasets/v1.0.0/train
+  val_ratio: 0.1
+early_stopping:
+  enabled: false
+  min_delta: 0.0001
+  monitor: val_loss
+  patience: 5
+logging:
+  log_file: null
+  log_interval: 10
+  use_console: true
+model:
+  activation: gelu
+  attn_type: scaled_dot_product
+  dropout: 0.1
+  hidden_size: 64
+  initializer_range: 0.02
+  max_seq_len: 512
+  norm_type: layernorm
+  num_heads: 2
+  num_layers: 1
+  pos_type: absolute
+  tie_weights: true
+  vocab_size: 128
+optimizer:
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 1.0e-08
+  lr: 0.0001
+  momentum: 0.9
+  type: adamw
+  weight_decay: 0.01
+run_name: forge_run
+scheduler:
+  min_lr_ratio: 0.0
+  type: cosine
+  warmup_ratio: 0.0
+  warmup_steps: 0
+training:
+  batch_size: 4
+  device: cpu
+  epochs: 1
+  grad_clip: 1.0
+  gradient_accumulation_steps: 1
+  mixed_precision: fp32
+  seed: 42

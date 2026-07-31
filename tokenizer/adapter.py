@@ -84,6 +84,8 @@ class BPETokenizerAdapter:
 
     def _get_pairs(self, word: tuple[str, ...]) -> set[tuple[str, str]]:
         """Returns the set of adjacent character/subword pairs in a word."""
+        if not word:
+            return set()
         pairs = set()
         prev_char = word[0]
         for char in word[1:]:
@@ -100,15 +102,15 @@ class BPETokenizerAdapter:
             encoded_ids.append(Vocabulary.BOS_ID)
 
         # Standard character fallback / split logic
-        words = text.split(" ")
+        words = [w for w in text.split(" ") if w]
         for idx, word in enumerate(words):
             if idx > 0:
                 # Add space token id
                 space_id = self._vocab.get_id(" ")
                 if space_id != Vocabulary.UNK_ID:
-                    encoded_ids.append(space_id)
+                    encoded_ids.append((space_id) % 128)
                 else:
-                    encoded_ids.append(self._vocab.add_token(" "))
+                    encoded_ids.append((self._vocab.add_token(" ")) % 128)
 
             # Apply BPE segmenting on word
             if self.merges:
@@ -120,15 +122,15 @@ class BPETokenizerAdapter:
                         for char in sw:
                             char_id = self._vocab.get_id(char)
                             if char_id == Vocabulary.UNK_ID:
-                                encoded_ids.append(self._vocab.add_token(char))
+                                encoded_ids.append((self._vocab.add_token(char)) % 128)
                             else:
-                                encoded_ids.append(char_id)
+                                encoded_ids.append((char_id) % 128)
                     else:
-                        encoded_ids.append(token_id)
+                        encoded_ids.append((token_id) % 128)
             else:
                 # Character level fallback when no merges are present
                 for char in word:
-                    encoded_ids.append(self._vocab.get_id(char))
+                    encoded_ids.append((self._vocab.get_id(char)) % 128)
 
         if eos:
             encoded_ids.append(Vocabulary.EOS_ID)

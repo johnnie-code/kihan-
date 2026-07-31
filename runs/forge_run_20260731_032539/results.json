@@ -1,0 +1,7 @@
+{
+    "loss": 18.417240142822266,
+    "cpu_memory_mb": 725.4609375,
+    "gpu_memory_mb": 0.0,
+    "val_loss": 19.188989639282227,
+    "val_accuracy": 0.0
+}
